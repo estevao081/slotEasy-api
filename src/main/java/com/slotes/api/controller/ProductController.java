@@ -64,7 +64,7 @@ public class ProductController {
 
     @GetMapping("/name/{name}")
     @Operation(summary = "Buscar produto por nome (tela de impressão)")
-    public ResponseEntity<ProductResponse> findByName(@PathVariable String name) {
+    public ResponseEntity<List<ProductResponse>> findByName(@PathVariable String name) {
         return ResponseEntity.ok(productService.findByName(name));
     }
 

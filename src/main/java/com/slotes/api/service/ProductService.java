@@ -14,6 +14,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -49,10 +50,16 @@ public class ProductService {
         return productMapper.toResponse(product);
     }
 
-    public ProductResponse findByName(String name) {
-        Product product = productRepository.findByName(name)
-                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
-        return productMapper.toResponse(product);
+    public List<ProductResponse> findByName(String name) {
+        List<Product> products = productRepository.findByName(name.toUpperCase());
+        List<ProductResponse> productResponses = new ArrayList<>();
+        for(Product product : products) {
+            productResponses.add(productMapper.toResponse(product));
+        }
+        if(productResponses.isEmpty()) {
+            throw new ResourceNotFoundException("Product not found");
+        }
+        return productResponses;
     }
 
     public ProductResponse update(Long id, ProductRequest request) {
