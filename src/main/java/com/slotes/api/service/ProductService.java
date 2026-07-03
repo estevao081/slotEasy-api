@@ -51,15 +51,10 @@ public class ProductService {
     }
 
     public List<ProductResponse> findByName(String name) {
-        List<Product> products = productRepository.findByName(name.toUpperCase());
-        List<ProductResponse> productResponses = new ArrayList<>();
-        for(Product product : products) {
-            productResponses.add(productMapper.toResponse(product));
-        }
-        if(productResponses.isEmpty()) {
-            throw new ResourceNotFoundException("Product not found");
-        }
-        return productResponses;
+        return productRepository.findByNameContainingIgnoreCase(name)
+                .stream()
+                .map(productMapper::toResponse)
+                .toList();
     }
 
     public ProductResponse update(Long id, ProductRequest request) {
