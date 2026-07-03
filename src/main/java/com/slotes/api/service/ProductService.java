@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -32,7 +33,7 @@ public class ProductService {
     }
 
     public Page<ProductResponse> listProducts(int page, int items) {
-        Pageable pageable = PageRequest.of(page, items);
+        Pageable pageable = PageRequest.of(page, items, Sort.by("createdAt").descending());
         return productRepository.findAll(pageable).map(productMapper::toResponse);
     }
 
