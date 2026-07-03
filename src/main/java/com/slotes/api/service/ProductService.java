@@ -48,6 +48,12 @@ public class ProductService {
         return productMapper.toResponse(product);
     }
 
+    public ProductResponse findByName(String name) {
+        Product product = productRepository.findByName(name)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
+        return productMapper.toResponse(product);
+    }
+
     public ProductResponse update(Long id, ProductRequest request) {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found"));

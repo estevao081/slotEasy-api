@@ -62,6 +62,12 @@ public class ProductController {
         return ResponseEntity.ok(productService.findByCode(code));
     }
 
+    @GetMapping("/name/{name}")
+    @Operation(summary = "Buscar produto por nome (tela de impressão)")
+    public ResponseEntity<ProductResponse> findByName(@PathVariable String name) {
+        return ResponseEntity.ok(productService.findByName(name));
+    }
+
     @PutMapping("/{id}")
     @Operation(summary = "Atualizar produto")
     public ResponseEntity<ProductResponse> update(@PathVariable Long id, @Valid @RequestBody ProductRequest request) {
