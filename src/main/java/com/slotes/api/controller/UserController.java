@@ -42,9 +42,9 @@ public class UserController {
         return ResponseEntity.ok(userService.findById(id));
     }
 
-    @GetMapping("/{drt}")
+    @GetMapping("/drt/{drt}")
     @Operation(summary = "Buscar colaborador por DRT")
-    public ResponseEntity<UserDTOs.UserResponse> findByCode(@PathVariable String drt) {
+    public ResponseEntity<UserDTOs.UserResponse> findByDrt(@PathVariable String drt) {
         return ResponseEntity.ok(userService.findByDrt(drt));
     }
 
