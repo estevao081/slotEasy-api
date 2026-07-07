@@ -6,7 +6,6 @@ import com.slotes.api.model.Product;
 import com.slotes.api.repository.ProductRepository;
 import com.slotes.api.service.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +27,6 @@ import java.util.Set;
 @RequestMapping("/products")
 @RequiredArgsConstructor
 @Tag(name = "Produtos", description = "CRUD de produtos")
-@SecurityRequirement(name = "bearerAuth")
 public class ProductController {
 
     private final ProductService productService;
