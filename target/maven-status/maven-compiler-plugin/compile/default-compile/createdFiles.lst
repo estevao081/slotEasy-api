@@ -12,7 +12,6 @@ com\slotes\api\security\JwtService.class
 com\slotes\api\model\User$UserBuilder.class
 com\slotes\api\exception\ResourceNotFoundException.class
 com\slotes\api\SlotesApiApplication.class
-com\slotes\api\config\PasswordEncoderConfig.class
 com\slotes\api\exception\GlobalExceptionHandler.class
 com\slotes\api\mapper\UserMapper.class
 com\slotes\api\dto\UserDTOs$UserCreateRequest.class
