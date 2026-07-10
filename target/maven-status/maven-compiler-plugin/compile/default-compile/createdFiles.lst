@@ -6,7 +6,6 @@ com\slotes\api\exception\DuplicateResourceException.class
 com\slotes\api\dto\ProductDTOs$ProductRequest.class
 com\slotes\api\model\Role.class
 com\slotes\api\service\UserService.class
-com\slotes\api\config\CorsConfig.class
 com\slotes\api\controller\ProductController.class
 com\slotes\api\security\JwtService.class
 com\slotes\api\model\User$UserBuilder.class
@@ -34,6 +33,5 @@ com\slotes\api\dto\ErrorResponse.class
 com\slotes\api\dto\ProductDTOs$ProductResponse.class
 com\slotes\api\service\AuthService.class
 com\slotes\api\config\OpenApiConfig.class
-com\slotes\api\config\CorsConfig$1.class
 com\slotes\api\repository\ProductRepository.class
 com\slotes\api\repository\UserRepository.class
