@@ -1,16 +1,12 @@
 package com.slotes.api.service;
 
-import com.slotes.api.dto.ProductDTOs;
 import com.slotes.api.dto.UserDTOs;
 import com.slotes.api.dto.UserDTOs.UserCreateRequest;
 import com.slotes.api.dto.UserDTOs.UserResponse;
 import com.slotes.api.dto.UserDTOs.UserUpdateRequest;
 import com.slotes.api.exception.DuplicateResourceException;
-import com.slotes.api.exception.InvalidDrtException;
-import com.slotes.api.exception.InvalidNameException;
 import com.slotes.api.exception.ResourceNotFoundException;
 import com.slotes.api.mapper.UserMapper;
-import com.slotes.api.model.Product;
 import com.slotes.api.model.User;
 import com.slotes.api.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -31,14 +27,6 @@ public class UserService {
     public UserResponse create(UserCreateRequest request) {
         if (userRepository.existsByDrt(request.drt())) {
             throw new DuplicateResourceException("DRT já cadastrado: " + request.drt());
-        }
-
-        if(!request.name().matches("^[A-Za-zÀ-ÖØ-öø-ÿ]+(?: [A-Za-zÀ-ÖØ-öø-ÿ]+){1,2}$")) {
-            throw new InvalidNameException("Informe nome e sobrenome");
-        }
-
-        if(!request.drt().matches("^\\d+$")) {
-            throw new InvalidDrtException("DRT inválido");
         }
 
         User user = userMapper.toEntity(request);
@@ -79,14 +67,6 @@ public class UserService {
 
         if (userRepository.existsByDrtAndIdNot(request.drt(), id)) {
             throw new DuplicateResourceException("DRT já cadastrado: " + request.drt());
-        }
-
-        if(!request.name().matches("^[A-Za-zÀ-ÖØ-öø-ÿ]+(?: [A-Za-zÀ-ÖØ-öø-ÿ]+){1,2}$")) {
-            throw new InvalidNameException("Informe nome e sobrenome");
-        }
-
-        if(!request.drt().matches("^\\d+$")) {
-            throw new InvalidDrtException("DRT inválido");
         }
 
         user.setDrt(request.drt());

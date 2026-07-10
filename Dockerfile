@@ -1,5 +1,7 @@
 FROM maven:3.9.9-eclipse-temurin-21 AS builder
 
+ENV JAVA_TOOL_OPTIONS="-XX:+UseG1GC -Xms128m -Xmx512m"
+
 RUN apt-get update && \
     apt-get install -y && \
     apt-get clean

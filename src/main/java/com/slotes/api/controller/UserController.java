@@ -12,13 +12,14 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 @RestController
-@RequestMapping("/admin/users")
 @RequiredArgsConstructor
+@RequestMapping("/admin/users")
+@PreAuthorize("hasRole('ADMIN')")
 @Tag(name = "Usuários (Admin)", description = "Gerenciamento de usuários pelo administrador")
 public class UserController {
 
