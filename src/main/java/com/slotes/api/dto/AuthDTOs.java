@@ -12,5 +12,5 @@ public class AuthDTOs {
             String password
     ) {}
 
-    public record LoginResponse(String token) {}
+    public record LoginResponse(String token, String name, String drt, String role) {}
 }
