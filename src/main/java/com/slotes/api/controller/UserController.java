@@ -1,10 +1,8 @@
 package com.slotes.api.controller;
 
-import com.slotes.api.dto.ProductDTOs;
 import com.slotes.api.dto.UserDTOs;
 import com.slotes.api.dto.UserDTOs.UserCreateRequest;
 import com.slotes.api.dto.UserDTOs.UserResponse;
-import com.slotes.api.dto.UserDTOs.UserUpdateRequest;
 import com.slotes.api.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -53,12 +51,6 @@ public class UserController {
     @Operation(summary = "Buscar colaboradores por nome")
     public ResponseEntity<List<UserDTOs.UserResponse>> findByName(@PathVariable String name) {
         return ResponseEntity.ok(userService.findByName(name));
-    }
-
-    @PutMapping("/{id}")
-    @Operation(summary = "Atualizar usuário")
-    public ResponseEntity<UserResponse> update(@PathVariable Long id, @Valid @RequestBody UserUpdateRequest request) {
-        return ResponseEntity.ok(userService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
