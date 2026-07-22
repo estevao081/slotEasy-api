@@ -1,5 +1,6 @@
 package com.slotes.api.dto;
 
+import com.slotes.api.model.Role;
 import jakarta.validation.constraints.NotBlank;
 
 public class AuthDTOs {
@@ -12,5 +13,5 @@ public class AuthDTOs {
             String password
     ) {}
 
-    public record LoginResponse(String token) {}
+    public record LoginResponse(String token, String name, String drt, Role role) {}
 }

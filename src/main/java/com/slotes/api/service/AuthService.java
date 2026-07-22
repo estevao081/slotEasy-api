@@ -27,6 +27,6 @@ public class AuthService {
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
 
         String token = jwtService.generateToken(user);
-        return new LoginResponse(token);
+        return new LoginResponse(token, user.getName(), user.getDrt(), user.getRole());
     }
 }
