@@ -2,6 +2,7 @@ package com.slotes.api.service;
 
 import com.slotes.api.dto.UserDTOs;
 import com.slotes.api.dto.UserDTOs.UserCreateRequest;
+import com.slotes.api.dto.UserDTOs.UserUpdateRequest;
 import com.slotes.api.dto.UserDTOs.UserResponse;
 import com.slotes.api.exception.DuplicateResourceException;
 import com.slotes.api.exception.ResourceNotFoundException;
@@ -30,6 +31,25 @@ public class UserService {
 
         User user = userMapper.toEntity(request);
         user.setPassword(passwordEncoder.encode(request.password()));
+
+        return userMapper.toResponse(userRepository.save(user));
+    }
+
+    public UserResponse update(Long id, UserUpdateRequest request) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
+
+        if (userRepository.existsByDrtAndIdNot(request.drt(), id)) {
+            throw new DuplicateResourceException("DRT já cadastrado: " + request.drt());
+        }
+
+        user.setDrt(request.drt());
+        user.setName(request.name());
+        user.setRole(request.role());
+
+        if (request.password() != null && !request.password().isBlank()) {
+            user.setPassword(passwordEncoder.encode(request.password()));
+        }
 
         return userMapper.toResponse(userRepository.save(user));
     }

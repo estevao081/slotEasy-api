@@ -2,6 +2,7 @@ package com.slotes.api.controller;
 
 import com.slotes.api.dto.UserDTOs;
 import com.slotes.api.dto.UserDTOs.UserCreateRequest;
+import com.slotes.api.dto.UserDTOs.UserUpdateRequest;
 import com.slotes.api.dto.UserDTOs.UserResponse;
 import com.slotes.api.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -27,6 +28,12 @@ public class UserController {
     @Operation(summary = "Cadastrar novo usuário")
     public ResponseEntity<UserResponse> create(@Valid @RequestBody UserCreateRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.create(request));
+    }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Atualizar usuário")
+    public ResponseEntity<UserResponse> update(@PathVariable Long id, @Valid @RequestBody UserUpdateRequest request) {
+        return ResponseEntity.ok(userService.update(id, request));
     }
 
     @GetMapping
