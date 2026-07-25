@@ -44,7 +44,7 @@ public class UserService {
         }
 
         user.setDrt(request.drt());
-        user.setName(request.name());
+        user.setName(request.name().toUpperCase());
         user.setRole(request.role());
 
         if (request.password() != null && !request.password().isBlank()) {
