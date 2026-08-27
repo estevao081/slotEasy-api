@@ -7,6 +7,7 @@ import com.slotes.api.dto.UserDTOs.UserResponse;
 import com.slotes.api.exception.DuplicateResourceException;
 import com.slotes.api.exception.ResourceNotFoundException;
 import com.slotes.api.mapper.UserMapper;
+import com.slotes.api.model.Role;
 import com.slotes.api.model.User;
 import com.slotes.api.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +32,10 @@ public class UserService {
 
         User user = userMapper.toEntity(request);
         user.setPassword(passwordEncoder.encode(request.password()));
+
+        if (userRepository.count() == 0) {
+            user.setRole(Role.ADMIN);
+        }
 
         return userMapper.toResponse(userRepository.save(user));
     }
@@ -63,13 +68,13 @@ public class UserService {
 
     public UserResponse findById(Long id) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Colaborador não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
         return userMapper.toResponse(user);
     }
 
     public UserDTOs.UserResponse findByDrt(String drt) {
         User user = userRepository.findByDrt(drt)
-                .orElseThrow(() -> new ResourceNotFoundException("Colaborador não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
         return userMapper.toResponse(user);
     }
 
