@@ -49,13 +49,13 @@ public class UserController {
     }
 
     @GetMapping("/drt/{drt}")
-    @Operation(summary = "Buscar colaborador por DRT")
+    @Operation(summary = "Buscar usuário por DRT")
     public ResponseEntity<UserDTOs.UserResponse> findByDrt(@PathVariable String drt) {
         return ResponseEntity.ok(userService.findByDrt(drt));
     }
 
     @GetMapping("/name/{name}")
-    @Operation(summary = "Buscar colaboradores por nome")
+    @Operation(summary = "Buscar usuário por nome")
     public ResponseEntity<List<UserDTOs.UserResponse>> findByName(@PathVariable String name) {
         return ResponseEntity.ok(userService.findByName(name));
     }

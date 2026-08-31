@@ -11,7 +11,7 @@ public class ProductMapper {
     public Product toEntity(ProductRequest request) {
         return Product.builder()
                 .code(request.code())
-                .name(request.name())
+                .name(request.name().toUpperCase().trim())
                 .build();
     }
 

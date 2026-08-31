@@ -32,6 +32,7 @@ public class UserService {
 
         User user = userMapper.toEntity(request);
         user.setPassword(passwordEncoder.encode(request.password()));
+        user.setRole(Role.USER);
 
         if (userRepository.count() == 0) {
             user.setRole(Role.ADMIN);
